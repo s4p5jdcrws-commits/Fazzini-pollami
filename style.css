@@ -245,15 +245,3 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
 .install-btn[hidden]{display:none}
 .app-note{margin-top:22px;text-align:center}
 @media(max-width:780px){.app-steps{grid-template-columns:1fr}}
-
-/* ===== Pagina Foto e Video ===== */
-.media-page{max-width:1080px;margin:0 auto}
-.media-title{font:400 38px var(--script);color:var(--butter);margin:26px 0 14px}
-.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
-.gallery-item{margin:0;border:2px solid var(--butter);border-radius:12px;overflow:hidden;background:#222;box-shadow:0 8px 18px #0007;transition:transform .3s}
-.gallery-item:hover{transform:translateY(-4px)}
-.gallery-item img{width:100%;height:auto;display:block;aspect-ratio:1/1;object-fit:cover}
-.videos{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
-.video-item{margin:0;border:2px solid var(--butter);border-radius:12px;overflow:hidden;background:#000;box-shadow:0 8px 18px #0007}
-.video-item video{width:100%;height:auto;display:block;max-height:520px;background:#000}
-@media(max-width:780px){.gallery{grid-template-columns:1fr 1fr;gap:10px}.media-title{font-size:32px}}
