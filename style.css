@@ -278,3 +278,7 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
   .bird-text h3{font-size:30px}
   .lb .lb-prev,.lb .lb-next{width:44px;height:44px}
 }
+
+/* Niente riquadro lampeggiante: resta solo il CD che gira */
+nav .radiobtn[aria-pressed="true"],
+.radiobtn[aria-pressed="true"]{animation:none!important;box-shadow:none!important}
