@@ -66,11 +66,15 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 // ===== Animazioni ===== 
 document.addEventListener('DOMContentLoaded',()=>{
   const els=document.querySelectorAll('section,.story,.product,.bird,.step');
+  // Sicurezza: se il browser non supporta l'animazione, mostra tutto subito
+  if(!('IntersectionObserver' in window)) return;
   els.forEach(el=>el.classList.add('reveal'));
   const io=new IntersectionObserver(entries=>{
     entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}});
-  },{threshold:.15});
+  },{threshold:.05});
   els.forEach(el=>io.observe(el));
+  // Sicurezza: dopo 2 secondi tutto è visibile, anche se l'osservatore non si attiva
+  setTimeout(()=>els.forEach(el=>el.classList.add('visible')),2000);
 });
 // piccolo rimbalzo del contatore quando si aggiunge un prodotto
 function bumpCounter(){const s=document.querySelector('.cartbtn span');if(!s)return;s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),250)}
