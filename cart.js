@@ -31,6 +31,7 @@ function openCart(){document.getElementById('cartModal').classList.add('open');r
 function closeCart(){document.getElementById('cartModal').classList.remove('open')}
 function render(){let rows=cart.map((q,i)=>q?`<div class="line"><span>${products[i].name}</span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`:'').join('');document.getElementById('items').innerHTML=rows||'<div class="empty">Il carrello è vuoto. Aggiungi una confezione dal negozio.</div>';document.getElementById('total').innerHTML=total()?`<span>Totale</span><span>${euro(total())}</span>`:''}
 function change(i,n){cart[i]=Math.max(0,cart[i]+n);update();render()}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function sendOrder(){
   const v=id=>document.getElementById(id).value.trim();
   const box=document.getElementById('result');
@@ -41,21 +42,24 @@ function sendOrder(){
   const body=`Nuovo ordine dal sito Fazzini Pollami\n\n${lines.join('\n')}\n\nTotale: ${euro(total())}\nPagamento: ${pp?'PayPal (QR code personale)':'Alla consegna'}\n\nNome: ${v('name')}\nTelefono: ${v('phone')}\nIndirizzo: ${v('address')}, ${v('city')}\nNote: ${v('extra')||'nessuna'}`;
   const subject='Nuovo ordine - '+v('name');
   const mailto='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  // Apertura più affidabile su mobile e desktop
-  const a=document.createElement('a');
-  a.href=mailto;
-  a.style.display='none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  // Messaggio di conferma
   let msg='';
   if(pp){
-    msg+='<p class="note"><strong>Hai scelto PayPal.</strong> Scansiona il QR code qui sopra con l\u2019app PayPal o con la fotocamera del telefono per completare il pagamento.</p>';
+    msg+='<p class="note"><strong>Hai scelto PayPal.</strong> Scansiona il QR code qui sopra con l’app PayPal o con la fotocamera del telefono per completare il pagamento.</p>';
   }
-  msg+='<p class="note">Si \u00e8 aperta la tua app di posta con l\u2019ordine pronto. Controlla che nel campo \u201cA\u201d compaia l\u2019indirizzo corretto. Se non si apre, copia i dati qui sotto e inviali manualmente.</p>';
-  msg+='<textarea style="width:100%;min-height:150px;padding:10px" readonly>'+body.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>';
+  msg+='<p class="note">Per inviare l’ordine scelga una delle due strade:</p>';
+  msg+='<p><a class="cta" href="'+mailto+'">Apri il programma di posta</a></p>';
+  msg+='<p class="note">Se non si apre nulla (succede spesso su PC senza un programma di posta configurato), copi il testo qui sotto e lo incolli in una e-mail indirizzata a <strong>'+EMAIL+'</strong>.</p>';
+  msg+='<p><button class="add" id="copyBtn" onclick="copyOrder()">Copia il testo dell’ordine</button></p>';
+  msg+='<textarea id="orderText" style="width:100%;min-height:150px;padding:10px" readonly>'+escHtml(body)+'</textarea>';
   box.innerHTML=msg;
+}
+function copyOrder(){
+  const t=document.getElementById('orderText');
+  const btn=document.getElementById('copyBtn');
+  const done=()=>{btn.textContent='Testo copiato ✓'};
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(t.value).then(done).catch(()=>{t.select();document.execCommand('copy');done()});
+  }else{t.select();document.execCommand('copy');done()}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 
