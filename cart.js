@@ -32,6 +32,11 @@ function closeCart(){document.getElementById('cartModal').classList.remove('open
 function render(){let rows=cart.map((q,i)=>q?`<div class="line"><span>${products[i].name}</span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`:'').join('');document.getElementById('items').innerHTML=rows||'<div class="empty">Il carrello è vuoto. Aggiungi una confezione dal negozio.</div>';document.getElementById('total').innerHTML=total()?`<span>Totale</span><span>${euro(total())}</span>`:''}
 function change(i,n){cart[i]=Math.max(0,cart[i]+n);update();render()}
 function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+// Numero WhatsApp del negozio, con prefisso internazionale, senza + e senza spazi (es. 393331234567).
+// Finché è vuoto, il pulsante WhatsApp non compare.
+const WHATSAPP_NUMBER = '';
+let lastOrder = null;
+
 function sendOrder(){
   const v=id=>document.getElementById(id).value.trim();
   const box=document.getElementById('result');
@@ -41,24 +46,33 @@ function sendOrder(){
   const pp=v('payment')==='PayPal';
   const body=`Nuovo ordine dal sito Fazzini Pollami\n\n${lines.join('\n')}\n\nTotale: ${euro(total())}\nPagamento: ${pp?'PayPal (QR code personale)':'Alla consegna'}\n\nNome: ${v('name')}\nTelefono: ${v('phone')}\nIndirizzo: ${v('address')}, ${v('city')}\nNote: ${v('extra')||'nessuna'}`;
   const subject='Nuovo ordine - '+v('name');
-  const mailto='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-
-  // Apertura automatica del programma di posta (come nella prima versione)
-  const a=document.createElement('a');
-  a.href=mailto;
-  a.style.display='none';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  lastOrder = {body, subject};
 
   let msg='';
   if(pp){
     msg+='<p class="note"><strong>Hai scelto PayPal.</strong> Scansiona il QR code qui sopra con l’app PayPal o con la fotocamera del telefono per completare il pagamento.</p>';
   }
-  msg+='<p class="note">Si è aperta la tua app di posta con l’ordine pronto: premi Invia. Se non si apre nulla, copia il testo qui sotto e invialo a <strong>'+EMAIL+'</strong>.</p>';
+  msg+='<p class="note">Come vuoi inviare l’ordine?</p>';
+  msg+='<div class="send-choice">';
+  msg+=`<button class="add" onclick="sendByMail()">✉️ Invia via e-mail</button>`;
+  if(WHATSAPP_NUMBER){
+    msg+=`<button class="add wa-btn" onclick="sendByWhatsApp()">💬 Invia su WhatsApp</button>`;
+  }
+  msg+='</div>';
+  msg+='<p class="note">Se non si apre nulla, copia il testo qui sotto e invialo a <strong>'+EMAIL+'</strong>.</p>';
   msg+='<textarea id="orderText" style="width:100%;min-height:150px;padding:10px" readonly>'+escHtml(body)+'</textarea>';
   msg+='<p><button class="add" id="copyBtn" onclick="copyOrder()">Copia il testo dell’ordine</button></p>';
   box.innerHTML=msg;
+}
+function sendByMail(){
+  if(!lastOrder) return;
+  const url='mailto:'+EMAIL+'?subject='+encodeURIComponent(lastOrder.subject)+'&body='+encodeURIComponent(lastOrder.body);
+  window.location.href = url;
+}
+function sendByWhatsApp(){
+  if(!lastOrder || !WHATSAPP_NUMBER) return;
+  const url='https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(lastOrder.body);
+  window.open(url,'_blank','noopener');
 }
 function copyOrder(){
   const t=document.getElementById('orderText');

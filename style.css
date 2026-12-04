@@ -245,3 +245,4 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
 .install-btn[hidden]{display:none}
 .app-note{margin-top:22px;text-align:center}
 @media(max-width:780px){.app-steps{grid-template-columns:1fr}}
+
