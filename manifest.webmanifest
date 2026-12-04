@@ -1,0 +1,30 @@
+{
+  "name": "Fazzini Pollami - Uova Fresche",
+  "short_name": "Fazzini Pollami",
+  "description": "Uova fresche di Casargo: ordina con un tocco.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2b2b2b",
+  "theme_color": "#2b2b2b",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -148,3 +148,20 @@ document.addEventListener('DOMContentLoaded', ()=>{
   document.body.appendChild(p);
   renderPlayer();
 });
+
+// ===== Installazione come app =====
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+let deferredInstall = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstall = e;
+  const b = document.getElementById('installBtn');
+  if(b) b.hidden = false;
+});
+function installApp(){
+  if(!deferredInstall) return;
+  deferredInstall.prompt();
+  deferredInstall.userChoice.finally(()=>{ deferredInstall = null; const b=document.getElementById('installBtn'); if(b) b.hidden = true; });
+}

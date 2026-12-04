@@ -232,3 +232,16 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
   .social-icons .badge-ring{width:80px;height:102px}
   .social-icons .badge-ring svg{width:42px;height:42px}
 }
+
+/* ===== Pagina App ===== */
+.appinstall{max-width:960px;margin:0 auto}
+.app-steps{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:10px}
+.app-card{background:#2f2f2f;border:2px solid var(--butter);border-radius:14px;padding:26px 24px;box-shadow:0 10px 24px #0007}
+.app-card h3{font:400 34px var(--script);color:var(--butter);margin-bottom:12px}
+.app-card ol{padding-left:20px;line-height:1.7;color:#ece6cf}
+.app-card li{margin-bottom:6px}
+.app-card b{color:var(--sky);font-weight:600}
+.install-btn{margin-top:16px;width:100%}
+.install-btn[hidden]{display:none}
+.app-note{margin-top:22px;text-align:center}
+@media(max-width:780px){.app-steps{grid-template-columns:1fr}}
