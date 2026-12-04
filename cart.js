@@ -97,12 +97,12 @@ function toggleRadio(){
   const b = document.getElementById('radioBtn');
   if(radioAudio.paused){
     radioAudio.play().then(()=>{
-      b.textContent='♪ Ferma';
+      b.querySelector('.rlabel').textContent='Ferma';
       b.setAttribute('aria-pressed','true');
-    }).catch(()=>{ b.textContent='♪ Radio'; });
+    }).catch(()=>{ b.querySelector('.rlabel').textContent='Radio 2026'; });
   }else{
     radioAudio.pause();
-    b.textContent='♪ Radio';
+    b.querySelector('.rlabel').textContent='Radio 2026';
     b.setAttribute('aria-pressed','false');
   }
 }
