@@ -128,3 +128,15 @@ img{max-width:100%;height:auto}
 }
 /* evita zoom automatico su iPhone nei campi */
 input,select,textarea{font-size:16px}
+
+/* ===== Radiolina ===== */
+.radiobtn{border:1.5px solid var(--sky);background:none;color:var(--sky);padding:8px 14px;border-radius:30px;cursor:pointer;font:400 15px var(--cond);letter-spacing:.05em;margin-right:8px;transition:background .3s,color .3s}
+.radiobtn:hover{background:var(--sky);color:var(--coal)}
+.radiobtn[aria-pressed="true"]{background:var(--sky);color:var(--coal);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #9fc3cc88}50%{box-shadow:0 0 0 8px #9fc3cc00}}
+header>.radiobtn+.cartbtn{margin-left:0}
+@media(max-width:780px){
+  .radiobtn{min-height:44px;padding:8px 12px;font-size:14px}
+  header{justify-content:space-between}
+}
+@media(max-width:380px){.radiobtn{padding:7px 10px;font-size:13px}}

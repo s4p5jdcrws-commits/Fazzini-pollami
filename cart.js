@@ -87,3 +87,22 @@ document.addEventListener('DOMContentLoaded',()=>{
 function bumpCounter(){const s=document.querySelector('.cartbtn span');if(!s)return;s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),250)}
 
 document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('add'))bumpCounter()});
+
+
+// ===== Radiolina =====
+const radioAudio = new Audio('radio.mp3');
+radioAudio.loop = true;
+radioAudio.preload = 'none';
+function toggleRadio(){
+  const b = document.getElementById('radioBtn');
+  if(radioAudio.paused){
+    radioAudio.play().then(()=>{
+      b.textContent='♪ Ferma';
+      b.setAttribute('aria-pressed','true');
+    }).catch(()=>{ b.textContent='♪ Radio'; });
+  }else{
+    radioAudio.pause();
+    b.textContent='♪ Radio';
+    b.setAttribute('aria-pressed','false');
+  }
+}
