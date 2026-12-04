@@ -66,3 +66,65 @@ header{animation:fadeDown .6s ease both}
 .modal.open .panel{animation:panelIn .35s ease both}
 @keyframes panelIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* ===== Animazioni extra ===== */
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+.cta{background-image:linear-gradient(110deg,var(--butter) 40%,#fff9d6 50%,var(--butter) 60%);background-size:200% 100%;animation:shimmer 3.5s linear infinite}
+.cta:hover{animation-play-state:paused}
+.egg{transition:transform .4s}
+.product:hover .egg{transform:rotate(-12deg) scale(1.08)}
+@keyframes wobble{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.product:hover .egg{animation:wobble .6s ease-in-out}
+.bigq{animation:fadeDown .9s ease both}
+.step{transition:transform .3s}
+.step:hover{transform:translateY(-4px)}
+.brand img{transition:transform .6s}
+.brand:hover img{transform:rotate(360deg)}
+.line{animation:fadeDown .35s ease both}
+.checkout:hover{letter-spacing:.09em;transition:letter-spacing .3s}
+footer a{transition:color .3s}
+@media(prefers-reduced-motion:reduce){.cta,.product:hover .egg,.bigq,.line{animation:none!important}}
+
+/* ===== Ottimizzazione mobile ===== */
+html{-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+.mobile-nav-ok{}
+@media(max-width:780px){
+  header{flex-wrap:wrap;padding:8px 4%;padding-top:calc(8px + env(safe-area-inset-top,0px));gap:8px 12px}
+  .brand img{width:44px;height:44px}
+  .brand b{font-size:23px}
+  .cartbtn{padding:8px 13px;min-height:44px}
+  nav{display:flex;order:3;width:100%;gap:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-top:1px solid #555;padding-top:6px;margin-top:2px}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:0 0 auto;padding:10px 14px;min-height:44px;display:flex;align-items:center;font-size:15px}
+  body{font-size:16px}
+  section{padding:44px 5%}
+  .head{margin-bottom:26px}
+  .head h2{font-size:clamp(34px,9vw,44px)}
+  .hero{padding:36px 5%;gap:22px}
+  .hero h1{font-size:clamp(40px,11vw,60px)}
+  .hero p{font-size:17px}
+  .cta{display:block;text-align:center;padding:15px 20px;min-height:48px}
+  .product{padding:22px 18px}
+  .product p{min-height:0}
+  .add,.checkout{min-height:48px;font-size:17px}
+  .bird{padding:28px 20px 24px}
+  .story{padding:44px 5%}
+  .story .bigq{font-size:clamp(40px,11vw,54px)}
+  footer{padding:36px 5%;flex-direction:column;gap:20px}
+  .modal{align-items:flex-end;padding:0}
+  .panel{width:100%;max-height:94dvh;border-radius:14px 14px 0 0;padding:20px 18px 28px;border-width:3px 0 0 0}
+  .panel h2{font-size:32px}
+  .formgrid input,.formgrid select,.formgrid textarea{font-size:16px;min-height:46px}
+  .qty button{width:38px;height:38px;font-size:18px}
+  .line{font-size:16px}
+  .close{min-width:44px;min-height:44px}
+  #paypal-qr-box img{width:200px!important;height:200px!important}
+}
+@media(max-width:380px){
+  .brand small{display:none}
+  .cartbtn{font-size:14px;padding:7px 11px}
+  .hero img{width:min(230px,70%)}
+}
+/* evita zoom automatico su iPhone nei campi */
+input,select,textarea{font-size:16px}
