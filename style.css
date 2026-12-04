@@ -206,3 +206,18 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
 .social-icons a{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:2px solid var(--butter);border-radius:50%;color:var(--butter);transition:background .3s,color .3s,transform .3s}
 .social-icons a:hover,.social-icons a:focus-visible{background:var(--butter);color:var(--coal);transform:translateY(-4px)}
 @media(max-width:780px){.social-icons a{width:60px;height:60px}}
+
+/* ===== Icone social in stile fattoria ===== */
+.social-icons{display:flex;justify-content:center;flex-wrap:wrap;gap:22px 30px;margin-top:10px}
+.social-icons .badge{display:flex;flex-direction:column;align-items:center;gap:10px;text-decoration:none;color:var(--butter);transition:transform .3s}
+.social-icons .badge:hover,.social-icons .badge:focus-visible{transform:translateY(-5px) rotate(-2deg)}
+.social-icons .badge-ring{position:relative;display:flex;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fdf6dc,#e8d7a6 70%,#c9ad6e);box-shadow:inset 0 0 0 4px #8b6b3a,inset 0 0 0 6px #f6ecc8,0 8px 18px #0008}
+.social-icons .badge-ring::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed #c9ad6e}
+.social-icons .badge-ring svg{filter:drop-shadow(0 2px 2px #0005)}
+.social-icons .badge-label{font:400 26px var(--script);color:var(--butter);letter-spacing:.02em}
+@media(max-width:780px){
+  .social-icons{gap:18px 16px}
+  .social-icons .badge-ring{width:74px;height:74px}
+  .social-icons .badge-ring svg{width:38px;height:38px}
+  .social-icons .badge-label{font-size:22px}
+}
