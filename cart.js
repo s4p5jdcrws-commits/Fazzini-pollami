@@ -42,15 +42,22 @@ function sendOrder(){
   const body=`Nuovo ordine dal sito Fazzini Pollami\n\n${lines.join('\n')}\n\nTotale: ${euro(total())}\nPagamento: ${pp?'PayPal (QR code personale)':'Alla consegna'}\n\nNome: ${v('name')}\nTelefono: ${v('phone')}\nIndirizzo: ${v('address')}, ${v('city')}\nNote: ${v('extra')||'nessuna'}`;
   const subject='Nuovo ordine - '+v('name');
   const mailto='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+
+  // Apertura automatica del programma di posta (come nella prima versione)
+  const a=document.createElement('a');
+  a.href=mailto;
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+
   let msg='';
   if(pp){
     msg+='<p class="note"><strong>Hai scelto PayPal.</strong> Scansiona il QR code qui sopra con l’app PayPal o con la fotocamera del telefono per completare il pagamento.</p>';
   }
-  msg+='<p class="note">Per inviare l’ordine scelga una delle due strade:</p>';
-  msg+='<p><a class="cta" href="'+mailto+'">Apri il programma di posta</a></p>';
-  msg+='<p class="note">Se non si apre nulla (succede spesso su PC senza un programma di posta configurato), copi il testo qui sotto e lo incolli in una e-mail indirizzata a <strong>'+EMAIL+'</strong>.</p>';
-  msg+='<p><button class="add" id="copyBtn" onclick="copyOrder()">Copia il testo dell’ordine</button></p>';
+  msg+='<p class="note">Si è aperta la tua app di posta con l’ordine pronto: premi Invia. Se non si apre nulla, copia il testo qui sotto e invialo a <strong>'+EMAIL+'</strong>.</p>';
   msg+='<textarea id="orderText" style="width:100%;min-height:150px;padding:10px" readonly>'+escHtml(body)+'</textarea>';
+  msg+='<p><button class="add" id="copyBtn" onclick="copyOrder()">Copia il testo dell’ordine</button></p>';
   box.innerHTML=msg;
 }
 function copyOrder(){
