@@ -199,3 +199,10 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
 #mp3panel .mp3ctrl button.mp3fwd{transform:scaleX(-1)}
 #mp3panel .mp3ctrl button.mp3hen:hover{background:none;transform:scale(1.15)}
 #mp3panel .mp3ctrl button.mp3fwd:hover{transform:scaleX(-1) scale(1.15)}
+
+/* ===== Icone social in homepage ===== */
+.social{text-align:center}
+.social-icons{display:flex;justify-content:center;gap:28px;margin-top:8px}
+.social-icons a{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border:2px solid var(--butter);border-radius:50%;color:var(--butter);transition:background .3s,color .3s,transform .3s}
+.social-icons a:hover,.social-icons a:focus-visible{background:var(--butter);color:var(--coal);transform:translateY(-4px)}
+@media(max-width:780px){.social-icons a{width:60px;height:60px}}
