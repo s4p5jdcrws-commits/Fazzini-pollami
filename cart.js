@@ -93,9 +93,9 @@ document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.
 // Per aggiungere un brano: copi il file .mp3 nella cartella del sito
 // e aggiunga una riga qui sotto. Il primo brano resta quello già caricato.
 const PLAYLIST = [
-  {src:'radio.mp3', title:'Traccia 1'},
-  // {src:'brano2.mp3', title:'Traccia 2'},
-  // {src:'brano3.mp3', title:'Traccia 3'},
+  {src:'radio.mp3', title:'Fazzini Pollami sigla 2026'},
+  {src:'brano2.mp3', title:'Mezzogiorno a Giabbio'},
+  {src:'brano3.mp3', title:'La leggenda dell\'asino sul campanile'},
   // {src:'brano4.mp3', title:'Traccia 4'},
 ];
 let trackIndex = 0;
@@ -113,9 +113,9 @@ function renderPlayer(){
     <div class="mp3head"><b>Fazzini Pollami Compilation</b><button class="mp3close" onclick="togglePlayer()" aria-label="Chiudi">×</button></div>
     <div class="mp3now">${escT(cur.title)}</div>
     <div class="mp3ctrl">
-      <button onclick="prevTrack()" aria-label="Brano precedente">⏮</button>
-      <button class="mp3play" onclick="togglePlay()" aria-label="Play o pausa">${audio.paused ? '▶' : '❚❚'}</button>
-      <button onclick="nextTrack()" aria-label="Brano successivo">⏭</button>
+      <button class="mp3hen" onclick="prevTrack()" aria-label="Brano precedente">🐔</button>
+      <button class="mp3play" onclick="togglePlay()" aria-label="Play o pausa">🐥</button>
+      <button class="mp3hen mp3fwd" onclick="nextTrack()" aria-label="Brano successivo">🐔</button>
     </div>
     <ol class="mp3list">${list}</ol>`;
   const btn = document.getElementById('radioBtn');

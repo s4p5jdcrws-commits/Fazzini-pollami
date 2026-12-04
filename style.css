@@ -191,3 +191,11 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
 #mp3panel .mp3list button.on{color:var(--sky)}
 #mp3panel .mp3list button:hover{color:var(--sky)}
 @media(min-width:781px){#mp3panel{left:auto;width:340px}}
+
+/* ===== Comandi del lettore con emoji gallina ===== */
+#mp3panel .mp3ctrl button.mp3hen,
+#mp3panel .mp3ctrl button.mp3play{font-size:24px;line-height:1;padding:0;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;width:52px;height:52px}
+#mp3panel .mp3ctrl button.mp3play{width:60px;height:60px;background:var(--butter);border-radius:50%}
+#mp3panel .mp3ctrl button.mp3fwd{transform:scaleX(-1)}
+#mp3panel .mp3ctrl button.mp3hen:hover{background:none;transform:scale(1.15)}
+#mp3panel .mp3ctrl button.mp3fwd:hover{transform:scaleX(-1) scale(1.15)}
