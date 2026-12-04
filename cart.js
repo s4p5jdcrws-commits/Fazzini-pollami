@@ -1,0 +1,74 @@
+// Dati obfuscati per ridurre scraping / spam
+const EMAIL = ["Marco","fazzini","@","me.com"].join("");
+const WA = ["3","47","57","92","916"].join(""); // WhatsApp
+
+function togglePayPalQR(){
+  const show = document.getElementById('payment').value === 'PayPal';
+  document.getElementById('paypal-qr-box').style.display = show ? 'block' : 'none';
+}
+
+function revealContacts(e){
+  e.preventDefault();
+  const box = document.getElementById('contact-box');
+  const num = WA.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+  box.innerHTML = 
+    'E-mail: <a href="mailto:'+EMAIL+'">'+EMAIL+'</a><br>' +
+    'WhatsApp: <a href="#" onclick="return openWhatsApp(event)">'+num+'</a>';
+  return false;
+}
+function openWhatsApp(e){
+  e.preventDefault();
+  window.open('https://wa.me/39'+WA+'?text='+encodeURIComponent('Ciao, vorrei informazioni sulle uova fresche'), '_blank');
+  return false;
+}
+
+const products=[{name:"Confezione da 6 uova",eggs:6},{name:"Confezione da 10 uova",eggs:10},{name:"Confezione da 12 uova",eggs:12}];let cart=[0,0,0];
+const euro=n=>n.toFixed(2).replace('.',',')+' €';
+const total=()=>cart.reduce((t,q,i)=>t+q*products[i].eggs*0.5,0);
+function update(){document.getElementById('count').textContent=cart.reduce((a,b)=>a+b,0)}
+function add(i){cart[i]++;update()}
+function openCart(){document.getElementById('cartModal').classList.add('open');render();togglePayPalQR()}
+function closeCart(){document.getElementById('cartModal').classList.remove('open')}
+function render(){let rows=cart.map((q,i)=>q?`<div class="line"><span>${products[i].name}</span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`:'').join('');document.getElementById('items').innerHTML=rows||'<div class="empty">Il carrello è vuoto. Aggiungi una confezione dal negozio.</div>';document.getElementById('total').innerHTML=total()?`<span>Totale</span><span>${euro(total())}</span>`:''}
+function change(i,n){cart[i]=Math.max(0,cart[i]+n);update();render()}
+function sendOrder(){
+  const v=id=>document.getElementById(id).value.trim();
+  const box=document.getElementById('result');
+  let lines=cart.map((q,i)=>q?`- ${q} x ${products[i].name} (${euro(q*products[i].eggs*0.5)})`:null).filter(Boolean);
+  if(!lines.length){box.innerHTML='<p class="note">Aggiungi almeno una confezione al carrello.</p>';return}
+  if(!v('name')||!v('phone')||!v('address')||!v('city')){box.innerHTML='<p class="note">Compila nome, telefono, indirizzo e comune per poter inviare l’ordine.</p>';return}
+  const pp=v('payment')==='PayPal';
+  const body=`Nuovo ordine dal sito Fazzini Pollami\n\n${lines.join('\n')}\n\nTotale: ${euro(total())}\nPagamento: ${pp?'PayPal (QR code personale)':'Alla consegna'}\n\nNome: ${v('name')}\nTelefono: ${v('phone')}\nIndirizzo: ${v('address')}, ${v('city')}\nNote: ${v('extra')||'nessuna'}`;
+  const subject='Nuovo ordine - '+v('name');
+  const mailto='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  // Apertura più affidabile su mobile e desktop
+  const a=document.createElement('a');
+  a.href=mailto;
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  // Messaggio di conferma
+  let msg='';
+  if(pp){
+    msg+='<p class="note"><strong>Hai scelto PayPal.</strong> Scansiona il QR code qui sopra con l\u2019app PayPal o con la fotocamera del telefono per completare il pagamento.</p>';
+  }
+  msg+='<p class="note">Si \u00e8 aperta la tua app di posta con l\u2019ordine pronto. Controlla che nel campo \u201cA\u201d compaia l\u2019indirizzo corretto. Se non si apre, copia i dati qui sotto e inviali manualmente.</p>';
+  msg+='<textarea style="width:100%;min-height:150px;padding:10px" readonly>'+body.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</textarea>';
+  box.innerHTML=msg;
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+
+// ===== Animazioni ===== 
+document.addEventListener('DOMContentLoaded',()=>{
+  const els=document.querySelectorAll('section,.story,.product,.bird,.step');
+  els.forEach(el=>el.classList.add('reveal'));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add('visible');io.unobserve(en.target)}});
+  },{threshold:.15});
+  els.forEach(el=>io.observe(el));
+});
+// piccolo rimbalzo del contatore quando si aggiunge un prodotto
+function bumpCounter(){const s=document.querySelector('.cartbtn span');if(!s)return;s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),250)}
+
+document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('add'))bumpCounter()});

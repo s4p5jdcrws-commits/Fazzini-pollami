@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b2b2b">
+<meta name="description" content="Come ordinare e ricevere le uova a casa.">
+<title>Consegna | Fazzini Pollami</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yellowtail&family=Oswald:wght@300;400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <a class="brand" href="index.html"><img src="logo.png" alt="Logo Fazzini Pollami"><span><b>fazzini pollami</b><small>UOVA FRESCHE</small></span></a>
+ <nav><a href="index.html">Home</a><a href="negozio.html">Negozio</a><a href="galline.html">Le nostre galline</a><a href="storia.html">La nostra storia</a><a href="consegna.html">Consegna</a></nav>
+ <button class="cartbtn" onclick="openCart()">Carrello<span id="count">0</span></button>
+</header>
+<main>
+
+ <section>
+  <div class="head"><h2>Ordinare è semplice</h2><p>Ricevi le uova a casa e paga alla consegna oppure con PayPal.</p></div>
+  <div class="steps"><div class="step"><h3>Scegli</h3><p>Aggiungi al carrello le confezioni che desideri.</p></div><div class="step"><h3>Ordina</h3><p>Compili il modulo e ci invii l’ordine per e-mail.</p></div><div class="step"><h3>Ricevi</h3><p>Ti contattiamo per concordare la consegna. Paghi alla consegna o con PayPal.</p></div></div>
+ </section>
+
+</main>
+<footer>
+ <div>
+  <b>fazzini pollami</b>
+  <p>Uova fresche · Casargo (LC)<br>
+  Via Roma 33 · 23831 Casargo (LC)<br>
+  La freschezza della montagna, ogni giorno.</p>
+ </div>
+ <div>
+  <b>Contatti</b>
+  <p id="contact-box">
+   <a href="#"  onclick="return revealContacts(event)" style="color:var(--sky);text-decoration:underline">Mostra email e WhatsApp</a>
+  </p>
+ </div>
+ <div>
+  <b>Informazioni</b>
+  <p>I tuoi dati vengono usati solo per evadere l’ordine e per contattarti riguardo alla consegna. Nessuna profilazione, nessuna newsletter automatica.</p>
+ </div>
+</footer>
+<div class="modal" id="cartModal"><div class="panel"><div class="panel-head"><h2>Il tuo carrello</h2><button class="close" onclick="closeCart()" aria-label="Chiudi">×</button></div><div id="items"></div><div class="formgrid"><input id="name" placeholder="Nome e cognome"><input id="phone" placeholder="Telefono"><input id="address" class="wide" placeholder="Indirizzo di consegna"><input id="city" class="wide" placeholder="Comune"><select id="payment" class="wide" aria-label="Metodo di pagamento" onchange="togglePayPalQR()"><option value="Alla consegna">Pagamento alla consegna</option><option value="PayPal">Pagamento con PayPal</option></select><textarea id="extra" placeholder="Note per la consegna (facoltativo)"></textarea></div><div id="paypal-qr-box" style="display:none;text-align:center;margin:16px 0 8px"><p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Scansiona questo QR con l’app PayPal o apri il link PayPal.Me:</p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABp0lEQVR4nO2ZwYrEMAxD9Zb5/1/WHmRnWliY06aGSQ8lDYIK4diyg/Xx+fkMOZiDOZg/npcksrSEkWTkrLI7jfNufWQpKllGIjlp7U7jvB8DKFogyxVS2Z3KeQ/mdftCVgLoWtamcX4Mg4yslXue5jMAk/hZ0UJ9GL93p3Herk+HizHClZ9XEE3jvFufS665lK737jTOOzEs11P13Ou19qZx3q2PUrgkJBOjuBZf7g+J2XEr0q6Zc77uGEcSy3LHFDlkYzlvw5gcqXRewth9uqZy3oOhszJO+rnka07+0Y+qq4gmKPLYMiZZaCLnXZj4Z0qVUsqpZ4mqeZwfyD9dwEzNONJknPxT843q3C3TZYuu/UM578G8+1Pa8LRDXF3GNM5PzMeEyTws/ge3ZZzKeS8GU46nmq+aKH77+cK3dbWnUak71Gmcd+ef7rncZpE1pf/6+nW9v6AjxzVGLB80jfMj/rDOWTmhpB8d/3zHrCEQdt2FPcpnGKYGY65VD+tHc96CsdNPdE9hgdW3YDM578Fc7y+6pvf1O2f+c/M///2vgzmYb8P8Ag4lsz4vXyZEAAAAAElFTkSuQmCC" alt="QR code per pagare Fazzini Pollami con PayPal" style="width:220px;height:220px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #ddd"><p style="margin:10px 0 0"><a href="https://www.paypal.me/MarcoFazzini" target="_blank" rel="noopener">Apri PayPal.Me</a></p></div><div class="total" id="total"></div><button class="checkout" onclick="sendOrder()">Invia l’ordine per e-mail</button><div class="note">Puoi pagare alla consegna oppure con PayPal scansionando il QR code. Premendo il pulsante si apre la tua app di posta con l’ordine già scritto: ti basta premere Invia.</div><div id="result"></div></div></div>
+<script src="cart.js"></script>
+</body>
+</html>
