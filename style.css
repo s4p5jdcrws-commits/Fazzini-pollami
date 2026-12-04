@@ -159,3 +159,17 @@ header>.radiobtn+.cartbtn{margin-left:0}
 @keyframes spinCd{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .radiobtn .rlabel{white-space:nowrap}
 @media(max-width:380px){.radiobtn .rlabel{display:none}}
+
+/* ===== Pulsante CD nel menu, piccolo e pulito ===== */
+nav .radiobtn,
+nav .radiobtn:hover,
+nav .radiobtn[aria-pressed="true"]{background:none;border:0;box-shadow:none;color:var(--butter);padding:0;margin:0;font:400 15px var(--cond);letter-spacing:.06em;text-transform:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+nav .radiobtn:hover{color:var(--sky)}
+nav .radiobtn .cdIcon{width:22px;height:22px;box-shadow:0 0 0 1px var(--sky)}
+nav .radiobtn .cdIcon::after{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;box-shadow:0 0 0 1px var(--sky)}
+nav .radiobtn .rlabel{display:inline}
+nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
+@media(max-width:780px){
+  nav .radiobtn{padding:10px 14px;min-height:44px;font-size:15px}
+}
+@media(max-width:380px){nav .radiobtn .rlabel{display:inline}}
