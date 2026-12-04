@@ -221,3 +221,14 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
   .social-icons .badge-ring svg{width:38px;height:38px}
   .social-icons .badge-label{font-size:22px}
 }
+
+/* ===== Social dentro le uova ===== */
+.social-icons .badge{gap:0}
+.social-icons .badge-ring{width:92px;height:116px;border-radius:50% 50% 48% 48% / 60% 60% 40% 40%;background:radial-gradient(circle at 32% 24%,#fffdf3 0%,#f6ecc8 45%,#e4cf96 100%);box-shadow:inset -6px -10px 14px #b89a5a55,inset 4px 6px 10px #fff8,0 10px 20px #0009}
+.social-icons .badge-ring::before{content:none}
+.social-icons .badge-ring svg{width:50px;height:50px}
+.social-icons .badge-ring::after{content:"";position:absolute;top:14%;left:22%;width:14%;height:20%;border-radius:50%;background:#fff;opacity:.55;filter:blur(1px);transform:rotate(-20deg)}
+@media(max-width:780px){
+  .social-icons .badge-ring{width:80px;height:102px}
+  .social-icons .badge-ring svg{width:42px;height:42px}
+}
