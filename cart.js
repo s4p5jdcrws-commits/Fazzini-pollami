@@ -89,20 +89,62 @@ function bumpCounter(){const s=document.querySelector('.cartbtn span');if(!s)ret
 document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.contains('add'))bumpCounter()});
 
 
-// ===== Radiolina =====
-const radioAudio = new Audio('radio.mp3');
-radioAudio.loop = true;
-radioAudio.preload = 'none';
-function toggleRadio(){
-  const b = document.getElementById('radioBtn');
-  if(radioAudio.paused){
-    radioAudio.play().then(()=>{
-      
-      b.setAttribute('aria-pressed','true');
-    }).catch(()=>{  });
-  }else{
-    radioAudio.pause();
-    
-    b.setAttribute('aria-pressed','false');
-  }
+// ===== Lettore MP3 con playlist =====
+// Per aggiungere un brano: copi il file .mp3 nella cartella del sito
+// e aggiunga una riga qui sotto. Il primo brano resta quello già caricato.
+const PLAYLIST = [
+  {src:'radio.mp3', title:'Traccia 1'},
+  // {src:'brano2.mp3', title:'Traccia 2'},
+  // {src:'brano3.mp3', title:'Traccia 3'},
+  // {src:'brano4.mp3', title:'Traccia 4'},
+];
+let trackIndex = 0;
+const audio = new Audio();
+audio.preload = 'none';
+audio.src = PLAYLIST[0].src;
+
+function escT(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function renderPlayer(){
+  const p = document.getElementById('mp3panel');
+  if(!p) return;
+  const cur = PLAYLIST[trackIndex];
+  const list = PLAYLIST.map((t,i)=>`<li><button class="${i===trackIndex?'on':''}" onclick="playTrack(${i})">${i===trackIndex && !audio.paused ? '▶ ' : ''}${escT(t.title)}</button></li>`).join('');
+  p.innerHTML = `
+    <div class="mp3head"><b>Fazzini Pollami Compilation</b><button class="mp3close" onclick="togglePlayer()" aria-label="Chiudi">×</button></div>
+    <div class="mp3now">${escT(cur.title)}</div>
+    <div class="mp3ctrl">
+      <button onclick="prevTrack()" aria-label="Brano precedente">⏮</button>
+      <button class="mp3play" onclick="togglePlay()" aria-label="Play o pausa">${audio.paused ? '▶' : '❚❚'}</button>
+      <button onclick="nextTrack()" aria-label="Brano successivo">⏭</button>
+    </div>
+    <ol class="mp3list">${list}</ol>`;
+  const btn = document.getElementById('radioBtn');
+  if(btn) btn.setAttribute('aria-pressed', audio.paused ? 'false' : 'true');
 }
+function loadTrack(i, play){
+  trackIndex = (i + PLAYLIST.length) % PLAYLIST.length;
+  audio.src = PLAYLIST[trackIndex].src;
+  renderPlayer();
+  if(play) audio.play().catch(()=>{});
+}
+function playTrack(i){ loadTrack(i, true); }
+function prevTrack(){ loadTrack(trackIndex - 1, !audio.paused); }
+function nextTrack(){ loadTrack(trackIndex + 1, !audio.paused); }
+function togglePlay(){
+  if(audio.paused){ audio.play().catch(()=>{}); } else { audio.pause(); }
+  renderPlayer();
+}
+function togglePlayer(){
+  const p = document.getElementById('mp3panel');
+  if(p) p.classList.toggle('open');
+}
+audio.addEventListener('play', renderPlayer);
+audio.addEventListener('pause', renderPlayer);
+audio.addEventListener('ended', ()=> nextTrack());
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  const p = document.createElement('div');
+  p.id = 'mp3panel';
+  document.body.appendChild(p);
+  renderPlayer();
+});

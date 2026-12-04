@@ -173,3 +173,21 @@ nav .radiobtn[aria-pressed="true"] .cdIcon{animation:spinCd 3s linear infinite}
   nav .radiobtn{padding:10px 14px;min-height:44px;font-size:15px}
 }
 @media(max-width:380px){nav .radiobtn .rlabel{display:inline}}
+
+/* ===== Pannello lettore MP3 ===== */
+#mp3panel{display:none;position:fixed;right:12px;bottom:12px;left:12px;max-width:340px;margin-left:auto;z-index:8;background:var(--coal);color:var(--butter);border:2px solid var(--butter);border-radius:10px;padding:14px;box-shadow:0 10px 30px #0008;font-family:var(--cond)}
+#mp3panel.open{display:block;animation:panelIn .3s ease both}
+#mp3panel .mp3head{display:flex;justify-content:space-between;align-items:center;font:400 17px var(--script);margin-bottom:8px}
+#mp3panel .mp3head b{font-weight:400}
+#mp3panel .mp3close{background:none;border:0;color:var(--butter);font-size:26px;cursor:pointer;min-width:44px;min-height:44px;margin:-8px -8px 0 0}
+#mp3panel .mp3now{font-size:15px;letter-spacing:.05em;color:var(--sky);margin-bottom:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mp3panel .mp3ctrl{display:flex;justify-content:center;gap:14px;margin-bottom:10px}
+#mp3panel .mp3ctrl button{background:none;border:1.5px solid var(--butter);color:var(--butter);border-radius:50%;width:48px;height:48px;cursor:pointer;font-size:16px}
+#mp3panel .mp3ctrl .mp3play{background:var(--butter);color:var(--coal);width:56px;height:56px}
+#mp3panel .mp3ctrl button:hover{background:var(--sky);color:var(--coal);border-color:var(--sky)}
+#mp3panel .mp3list{list-style:none;margin:0;padding:0;max-height:180px;overflow:auto}
+#mp3panel .mp3list li{border-top:1px dashed #555}
+#mp3panel .mp3list button{width:100%;text-align:left;background:none;border:0;color:var(--butter);padding:12px 4px;min-height:44px;cursor:pointer;font:400 16px var(--cond);letter-spacing:.04em}
+#mp3panel .mp3list button.on{color:var(--sky)}
+#mp3panel .mp3list button:hover{color:var(--sky)}
+@media(min-width:781px){#mp3panel{left:auto;width:340px}}
