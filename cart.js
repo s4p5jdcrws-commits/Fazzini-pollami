@@ -102,7 +102,7 @@ const PLAYLIST = [
   {src:'radio.mp3', title:'Fazzini Pollami sigla 2026'},
   {src:'sigla-2025.mp3', title:'Sigla 2025'},
   {src:'brano2.mp3', title:'Mezzogiorno a Giabbio'},
-  {src:'brano3.mp3', title:'La leggenda dell\'asino sul campanile'},
+  {src:'brano3.mp3', title:'La leggenda dell\'asino sul campanile', featured:true},
 ];
 let trackIndex = 0;
 const audio = new Audio();
@@ -114,10 +114,10 @@ function renderPlayer(){
   const p = document.getElementById('mp3panel');
   if(!p) return;
   const cur = PLAYLIST[trackIndex];
-  const list = PLAYLIST.map((t,i)=>`<li><button class="${i===trackIndex?'on':''}" onclick="playTrack(${i})">${i===trackIndex && !audio.paused ? '▶ ' : ''}${escT(t.title)}</button></li>`).join('');
+  const list = PLAYLIST.map((t,i)=>`<li><button class="${i===trackIndex?'on':''}${t.featured?' feat':''}" onclick="playTrack(${i})">${t.featured?'★ ':''}${i===trackIndex && !audio.paused ? '▶ ' : ''}${escT(t.title)}</button></li>`).join('');
   p.innerHTML = `
     <div class="mp3head"><b>Fazzini Pollami Compilation</b><button class="mp3close" onclick="togglePlayer()" aria-label="Chiudi">×</button></div>
-    <div class="mp3now">${escT(cur.title)}</div>
+    <div class="mp3now">${cur.featured?'★ In evidenza · ':''}${escT(cur.title)}</div>
     <div class="mp3ctrl">
       <button class="mp3hen" onclick="prevTrack()" aria-label="Brano precedente">🐔</button>
       <button class="mp3play" onclick="togglePlay()" aria-label="Play o pausa">🐥</button>
@@ -134,6 +134,11 @@ function loadTrack(i, play){
   if(play) audio.play().catch(()=>{});
 }
 function playTrack(i){ loadTrack(i, true); }
+function playFeatured(i){
+  const p = document.getElementById('mp3panel');
+  if(p && !p.classList.contains('open')) p.classList.add('open');
+  playTrack(i);
+}
 function prevTrack(){ loadTrack(trackIndex - 1, !audio.paused); }
 function nextTrack(){ loadTrack(trackIndex + 1, !audio.paused); }
 function togglePlay(){

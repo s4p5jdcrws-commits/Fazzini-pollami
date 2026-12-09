@@ -1,4 +1,4 @@
-const CACHE = 'fazzini-v3';
+const CACHE = 'fazzini-v4';
 const CORE = [
   './', './index.html', './negozio.html', './galline.html', './storia.html',
   './consegna.html', './sconti.html', './privacy.html', './app.html', './style.css', './cart.js', './manifest.webmanifest',
