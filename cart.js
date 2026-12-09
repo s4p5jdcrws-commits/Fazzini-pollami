@@ -13,12 +13,6 @@ function openContact(kind, text){
     window.open('https://wa.me/39' + WA + (text ? '?text=' + encodeURIComponent(text) : ''), '_blank');
   }
 }
-function wireContacts(){
-  document.querySelectorAll('[data-contact]').forEach(a => {
-    a.addEventListener('click', e => { e.preventDefault(); openContact(a.dataset.contact, a.dataset.text || ''); });
-  });
-}
-if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', wireContacts); } else { wireContacts(); }
 
 function togglePayPalQR(){
   const show = document.getElementById('payment').value === 'PayPal';
@@ -33,7 +27,7 @@ function update(){document.getElementById('count').textContent=cart.reduce((a,b)
 function add(i){cart[i]++;update()}
 function openCart(){document.getElementById('cartModal').classList.add('open');render();togglePayPalQR()}
 function closeCart(){document.getElementById('cartModal').classList.remove('open')}
-function render(){let rows=cart.map((q,i)=>q?`<div class="line"><span>${products[i].name}</span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`:'').join('');const empty=!cart.some(q=>q>0);document.getElementById('items').innerHTML=rows||'<div class="empty">Il carrello è vuoto. <a href="negozio.html">Vai al negozio</a> e aggiungi una confezione.</div>';document.getElementById('total').innerHTML=total()?`<span>Totale</span><span>${euro(total())}</span>`:'';const show=empty?'none':'';const of=document.getElementById('orderForm');if(of)of.style.display=show;document.querySelectorAll('.checkout').forEach(b=>b.style.display=show);const cn=document.getElementById('checkoutNote');if(cn)cn.style.display=show;if(empty){const pq=document.getElementById('paypal-qr-box');if(pq)pq.style.display='none'}else{togglePayPalQR()}}
+function render(){let rows=cart.map((q,i)=>q?`<div class="line"><span>${products[i].name}</span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`:'').join('');const empty=!cart.some(q=>q>0);document.getElementById('items').innerHTML=rows||'<div class="empty">Il carrello è vuoto. <a href="negozio.html">Vai al negozio</a> e aggiungi una confezione.</div>';document.getElementById('total').innerHTML=total()?`<span>Totale</span><span>${euro(total())}</span>`:'';const show=empty?'none':'';const of=document.getElementById('orderForm');if(of)of.style.display=show;document.querySelectorAll('.checkout').forEach(b=>b.style.display=show);const cn=document.getElementById('checkoutNote');if(cn)cn.style.display=show;if(empty){const pq=document.getElementById('paypal-qr-box');if(pq)pq.style.display='none';const res=document.getElementById('result');if(res)res.innerHTML=''}else{togglePayPalQR()}}
 function change(i,n){cart[i]=Math.max(0,cart[i]+n);update();render()}
 function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function sendOrder(){
