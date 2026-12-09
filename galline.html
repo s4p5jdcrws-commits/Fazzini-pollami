@@ -16,6 +16,14 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Fazzini Pollami">
 <link rel="stylesheet" href="style.css">
+<link rel="canonical" href="https://s4p5jdcrws-commits.github.io/Fazzini-pollami/galline.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fazzini Pollami">
+<meta property="og:title" content="Le nostre galline | Fazzini Pollami">
+<meta property="og:description" content="Le galline livornesi bianche e i galletti moroseta di Fazzini Pollami, a Casargo.">
+<meta property="og:url" content="https://s4p5jdcrws-commits.github.io/Fazzini-pollami/galline.html">
+<meta property="og:image" content="https://s4p5jdcrws-commits.github.io/Fazzini-pollami/logo.png">
+<meta name="twitter:card" content="summary">
 </head>
 <body>
 <header>
@@ -65,6 +73,10 @@
   <img id="lbImg" src="" alt="">
   <button class="lb-next" type="button" aria-label="Foto successiva">›</button>
  </div>
+ <section>
+  <div class="head"><h2>Le uova delle nostre galline</h2><p>Confezioni da 6, 10 o 12 uova fresche, con consegna a domicilio.</p></div>
+  <p class="note"><a class="cta" href="negozio.html">Compra le uova</a> <a class="cta wa" href="https://wa.me/393475792916?text=Ciao%2C%20vorrei%20ordinare%20delle%20uova%20fresche" target="_blank" rel="noopener">Ordina su WhatsApp</a></p>
+ </section>
 </main>
 <footer>
  <div>
@@ -76,15 +88,17 @@
  <div>
   <b>Contatti</b>
   <p id="contact-box">
-   <a href="#"  onclick="return revealContacts(event)" style="color:var(--sky);text-decoration:underline">Mostra email e WhatsApp</a>
+   E-mail: <a href="mailto:Marcofazzini@me.com">Marcofazzini@me.com</a><br>
+   WhatsApp: <a href="https://wa.me/393475792916?text=Ciao%2C%20vorrei%20informazioni%20sulle%20uova%20fresche" target="_blank" rel="noopener">347 579 2916</a><br>
+   Telefono: <a href="tel:+393475792916">347 579 2916</a>
   </p>
  </div>
  <div>
   <b>Informazioni</b>
-  <p>I tuoi dati vengono usati solo per evadere l’ordine e per contattarti riguardo alla consegna. Nessuna profilazione, nessuna newsletter automatica.</p>
+  <p>I tuoi dati vengono usati solo per evadere l’ordine e per contattarti riguardo alla consegna. Nessuna profilazione: la newsletter parte solo se ti iscrivi tu.<br><a href="privacy.html">Privacy e condizioni</a></p>
  </div>
 </footer>
-<div class="modal" id="cartModal"><div class="panel"><div class="panel-head"><h2>Il tuo carrello</h2><button class="close" onclick="closeCart()" aria-label="Chiudi">×</button></div><div id="items"></div><div class="formgrid"><input id="name" placeholder="Nome e cognome"><input id="phone" placeholder="Telefono"><input id="address" class="wide" placeholder="Indirizzo di consegna"><input id="city" class="wide" placeholder="Comune"><select id="payment" class="wide" aria-label="Metodo di pagamento" onchange="togglePayPalQR()"><option value="Alla consegna">Pagamento alla consegna</option><option value="PayPal">Pagamento con PayPal</option></select><textarea id="extra" placeholder="Note per la consegna (facoltativo)"></textarea></div><div id="paypal-qr-box" style="display:none;text-align:center;margin:16px 0 8px"><p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Scansiona questo QR con l’app PayPal o apri il link PayPal.Me:</p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABp0lEQVR4nO2ZwYrEMAxD9Zb5/1/WHmRnWliY06aGSQ8lDYIK4diyg/Xx+fkMOZiDOZg/npcksrSEkWTkrLI7jfNufWQpKllGIjlp7U7jvB8DKFogyxVS2Z3KeQ/mdftCVgLoWtamcX4Mg4yslXue5jMAk/hZ0UJ9GL93p3Herk+HizHClZ9XEE3jvFufS665lK737jTOOzEs11P13Ou19qZx3q2PUrgkJBOjuBZf7g+J2XEr0q6Zc77uGEcSy3LHFDlkYzlvw5gcqXRewth9uqZy3oOhszJO+rnka07+0Y+qq4gmKPLYMiZZaCLnXZj4Z0qVUsqpZ4mqeZwfyD9dwEzNONJknPxT843q3C3TZYuu/UM578G8+1Pa8LRDXF3GNM5PzMeEyTws/ge3ZZzKeS8GU46nmq+aKH77+cK3dbWnUak71Gmcd+ef7rncZpE1pf/6+nW9v6AjxzVGLB80jfMj/rDOWTmhpB8d/3zHrCEQdt2FPcpnGKYGY65VD+tHc96CsdNPdE9hgdW3YDM578Fc7y+6pvf1O2f+c/M///2vgzmYb8P8Ag4lsz4vXyZEAAAAAElFTkSuQmCC" alt="QR code per pagare Fazzini Pollami con PayPal" style="width:220px;height:220px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #ddd"><p style="margin:10px 0 0"><a href="https://www.paypal.me/MarcoFazzini" target="_blank" rel="noopener">Apri PayPal.Me</a></p></div><div class="total" id="total"></div><button class="checkout" onclick="sendOrder()">Invia l’ordine per e-mail</button><div class="note">Puoi pagare alla consegna oppure con PayPal scansionando il QR code. Premendo il pulsante si apre la tua app di posta con l’ordine già scritto: ti basta premere Invia.</div><div id="result"></div></div></div>
+<div class="modal" id="cartModal"><div class="panel"><div class="panel-head"><h2>Il tuo carrello</h2><button class="close" onclick="closeCart()" aria-label="Chiudi">×</button></div><div id="items"></div><div class="formgrid" id="orderForm"><input id="name" placeholder="Nome e cognome"><input id="phone" placeholder="Telefono"><input id="address" class="wide" placeholder="Indirizzo di consegna"><input id="city" class="wide" placeholder="Comune"><select id="payment" class="wide" aria-label="Metodo di pagamento" onchange="togglePayPalQR()"><option value="Alla consegna">Pagamento alla consegna</option><option value="PayPal">Pagamento con PayPal</option></select><textarea id="extra" placeholder="Note per la consegna (facoltativo)"></textarea></div><div id="paypal-qr-box" style="display:none;text-align:center;margin:16px 0 8px"><p style="margin:0 0 10px;font-size:15px;color:var(--muted)">Scansiona questo QR con l’app PayPal o apri il link PayPal.Me:</p><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARgAAAEYAQAAAACv9dQhAAABp0lEQVR4nO2ZwYrEMAxD9Zb5/1/WHmRnWliY06aGSQ8lDYIK4diyg/Xx+fkMOZiDOZg/npcksrSEkWTkrLI7jfNufWQpKllGIjlp7U7jvB8DKFogyxVS2Z3KeQ/mdftCVgLoWtamcX4Mg4yslXue5jMAk/hZ0UJ9GL93p3Herk+HizHClZ9XEE3jvFufS665lK737jTOOzEs11P13Ou19qZx3q2PUrgkJBOjuBZf7g+J2XEr0q6Zc77uGEcSy3LHFDlkYzlvw5gcqXRewth9uqZy3oOhszJO+rnka07+0Y+qq4gmKPLYMiZZaCLnXZj4Z0qVUsqpZ4mqeZwfyD9dwEzNONJknPxT843q3C3TZYuu/UM578G8+1Pa8LRDXF3GNM5PzMeEyTws/ge3ZZzKeS8GU46nmq+aKH77+cK3dbWnUak71Gmcd+ef7rncZpE1pf/6+nW9v6AjxzVGLB80jfMj/rDOWTmhpB8d/3zHrCEQdt2FPcpnGKYGY65VD+tHc96CsdNPdE9hgdW3YDM578Fc7y+6pvf1O2f+c/M///2vgzmYb8P8Ag4lsz4vXyZEAAAAAElFTkSuQmCC" alt="QR code per pagare Fazzini Pollami con PayPal" style="width:220px;height:220px;object-fit:contain;background:#fff;border-radius:8px;border:1px solid #ddd"><p style="margin:10px 0 0"><a href="https://www.paypal.me/MarcoFazzini" target="_blank" rel="noopener">Apri PayPal.Me</a></p></div><div class="total" id="total"></div><button class="checkout wa" onclick="sendOrderWhatsApp()">Invia l’ordine su WhatsApp</button><button class="checkout" onclick="sendOrder()">Invia l’ordine per e-mail</button><div class="note" id="checkoutNote">Con WhatsApp si apre la chat con l’ordine già scritto. Con l’e-mail si apre la tua app di posta: ti basta premere Invia. Puoi pagare alla consegna oppure con PayPal scansionando il QR code.</div><div id="result"></div></div></div>
 <script src="cart.js"></script>
 <script>
 (function(){
