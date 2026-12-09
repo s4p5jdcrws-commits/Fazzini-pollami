@@ -1,7 +1,7 @@
-const CACHE = 'fazzini-v1';
+const CACHE = 'fazzini-v2';
 const CORE = [
   './', './index.html', './negozio.html', './galline.html', './storia.html',
-  './consegna.html', './app.html', './style.css', './cart.js', './manifest.webmanifest',
+  './consegna.html', './sconti.html', './privacy.html', './app.html', './style.css', './cart.js', './manifest.webmanifest',
   './logo.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './favicon-32.png', './apple-touch-icon.png', './cd-cover.png',
   './livornesi-bianche.jpg', './moroseta-bianco.jpg', './moroseta-nero.jpg', './paypal-qr.jpg'
