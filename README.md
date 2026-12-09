@@ -5,7 +5,7 @@ Sito vetrina e negozio di Fazzini Pollami: uova fresche di galline livornesi bia
 - Sito pubblicato con GitHub Pages dal branch `main`.
 - Pagine: `index.html`, `negozio.html`, `galline.html`, `storia.html`, `consegna.html`, `sconti.html`, `app.html`, `privacy.html`.
 - Logica di carrello, ordini, lettore musicale e installazione app: `cart.js`. Stili: `style.css`.
-- Gli ordini arrivano via WhatsApp o e-mail (Marcofazzini@me.com); pagamento alla consegna o PayPal.
+- Gli ordini arrivano via WhatsApp o e-mail (indirizzo mascherato sul sito per ridurre lo spam); pagamento alla consegna o PayPal.
 
 ## Come modificare
 
