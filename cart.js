@@ -100,6 +100,7 @@ document.addEventListener('click',e=>{if(e.target.classList&&e.target.classList.
 // e aggiunga una riga qui sotto. Il primo brano resta quello già caricato.
 const PLAYLIST = [
   {src:'radio.mp3', title:'Fazzini Pollami sigla 2026'},
+  {src:'sigla-2025.mp3', title:'Sigla 2025'},
   {src:'brano2.mp3', title:'Mezzogiorno a Giabbio'},
   {src:'brano3.mp3', title:'La leggenda dell\'asino sul campanile'},
 ];
