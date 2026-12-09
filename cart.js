@@ -1,6 +1,24 @@
-// Dati obfuscati per ridurre scraping / spam
-const EMAIL = ["Marco","fazzini","@","me.com"].join("");
-const WA = ["3","47","57","92","916"].join(""); // WhatsApp
+// Contatti codificati: nel codice della pagina non compaiono in chiaro,
+// cosi i raccoglitori automatici di spam non li trovano. Vengono
+// ricostruiti solo al momento del clic sui pulsanti di contatto.
+const EMAIL = atob("TWFyY29mYXp6aW5pQG1lLmNvbQ==");
+const WA = atob("MzQ3NTc5MjkxNg=="); // WhatsApp / telefono (senza prefisso)
+
+function openContact(kind, text){
+  if(kind === 'email'){
+    location.href = 'mailto:' + EMAIL + (text ? '?subject=' + encodeURIComponent(text) : '');
+  } else if(kind === 'tel'){
+    location.href = 'tel:+39' + WA;
+  } else {
+    window.open('https://wa.me/39' + WA + (text ? '?text=' + encodeURIComponent(text) : ''), '_blank');
+  }
+}
+function wireContacts(){
+  document.querySelectorAll('[data-contact]').forEach(a => {
+    a.addEventListener('click', e => { e.preventDefault(); openContact(a.dataset.contact, a.dataset.text || ''); });
+  });
+}
+if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', wireContacts); } else { wireContacts(); }
 
 function togglePayPalQR(){
   const show = document.getElementById('payment').value === 'PayPal';
