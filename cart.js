@@ -164,3 +164,21 @@ function installApp(){
   deferredInstall.prompt();
   deferredInstall.userChoice.finally(()=>{ deferredInstall = null; const b=document.getElementById('installBtn'); if(b) b.hidden = true; });
 }
+
+// ===== Iscrizione sconti e novità =====
+function submitSignup(e){
+  e.preventDefault();
+  const name=document.getElementById('suName').value.trim();
+  const email=document.getElementById('suEmail').value.trim();
+  const ok=document.getElementById('suConsent').checked;
+  const out=document.getElementById('suResult');
+  if(!name){out.textContent='Scrivi il tuo nome.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){out.textContent='Controlla che l’e-mail sia scritta bene.';return}
+  if(!ok){out.textContent='Per iscriverti serve il consenso.';return}
+  const subject='Nuova iscrizione sconti e novità';
+  const body=`Nuova iscrizione a sconti e novità\n\nNome: ${name}\nE-mail: ${email}\nConsenso: sì`;
+  const a=document.createElement('a');
+  a.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a);
+  out.innerHTML='Grazie, '+escHtml(name)+'! Si è aperta la posta con la tua iscrizione: premi Invia per completarla.';
+}
