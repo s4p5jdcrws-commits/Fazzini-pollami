@@ -1,4 +1,4 @@
-const CACHE = 'fazzini-v6';
+const CACHE = 'fazzini-v7';
 const CORE = [
   './', './index.html', './negozio.html', './galline.html', './storia.html',
   './consegna.html', './sconti.html', './privacy.html', './app.html', './style.css', './cart.js', './manifest.webmanifest',
@@ -18,6 +18,19 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  // Pagine e codice: prima la rete, cosi HTML e JavaScript restano
+  // sempre della stessa versione (niente cache mista per chi ritorna).
+  // Immagini e audio: prima la cache, per velocita.
+  const fresh = e.request.mode === 'navigate' || /\.(html|js|css|webmanifest)$/.test(url.pathname) || url.pathname.endsWith('/');
+  if (fresh) {
+    e.respondWith(
+      fetch(e.request).then(res => {
+        if (res.ok) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
+        return res;
+      }).catch(() => caches.match(e.request))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(hit => {
       const net = fetch(e.request).then(res => {
