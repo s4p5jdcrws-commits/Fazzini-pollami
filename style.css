@@ -305,3 +305,11 @@ footer a{color:var(--sky)}
 .faq details p{margin:10px 0 4px}
 /* Galleria: riserva lo spazio delle miniature per evitare collassi durante il caricamento */
 .gal-item img{aspect-ratio:4/3;object-fit:cover;background:#2f2f2f}
+
+/* Sticker brano in evidenza (home) */
+.sticker{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:26px;max-width:380px;padding:16px 20px 14px;background:var(--butter);color:var(--coal);border:2px dashed var(--sky);border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-2deg);cursor:pointer;text-align:left;font-family:var(--serif);transition:transform .2s ease,box-shadow .2s ease}
+.sticker:hover,.sticker:focus-visible{transform:rotate(0deg) scale(1.02);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.sticker-tag{font:400 13px var(--cond);letter-spacing:.18em;text-transform:uppercase;color:#8a6d1f}
+.sticker-title{font:400 30px/1.15 var(--script)}
+.sticker-play{font:400 15px var(--cond);letter-spacing:.08em;margin-top:4px}
+.mp3list button.feat{color:#8a6d1f;font-weight:700}
