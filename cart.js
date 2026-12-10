@@ -20,7 +20,7 @@ function togglePayPalQR(){
 }
 
 
-const products=[{name:"Confezione da 6 uova",price:3},{name:"Confezione da 10 uova",price:5},{name:"Confezione da 12 uova",price:6},{name:"Trinciapollo Gazzella T01 — TOMACH Premana",price:45}];let cart=[0,0,0,0];
+const products=[{name:"Confezione da 6 uova",price:3},{name:"Confezione da 10 uova",price:5},{name:"Confezione da 12 uova",price:6},{name:"Trinciapollo Gazzella T01 — TOMACH Premana",price:45},{name:"Box regalo di Natale — trinciapollo + 12 uova",price:50}];let cart=[0,0,0,0,0];
 const euro=n=>n.toFixed(2).replace('.',',')+' €';
 const total=()=>cart.reduce((t,q,i)=>t+(q||0)*((products[i]||{}).price||0),0);
 function update(){document.getElementById('count').textContent=cart.reduce((a,b)=>a+(b||0),0)}
