@@ -20,9 +20,9 @@ function togglePayPalQR(){
 }
 
 
-const products=[{name:"Confezione da 6 uova",eggs:6},{name:"Confezione da 10 uova",eggs:10},{name:"Confezione da 12 uova",eggs:12}];let cart=[0,0,0];
+const products=[{name:"Confezione da 6 uova",price:3},{name:"Confezione da 10 uova",price:5},{name:"Confezione da 12 uova",price:6},{name:"Trinciapollo Gazzella T01 — TOMACH Premana",price:45}];let cart=[0,0,0,0];
 const euro=n=>n.toFixed(2).replace('.',',')+' €';
-const total=()=>cart.reduce((t,q,i)=>t+q*products[i].eggs*0.5,0);
+const total=()=>cart.reduce((t,q,i)=>t+q*products[i].price,0);
 function update(){document.getElementById('count').textContent=cart.reduce((a,b)=>a+b,0)}
 function add(i){cart[i]++;update()}
 function openCart(){document.getElementById('cartModal').classList.add('open');render();togglePayPalQR()}
@@ -33,7 +33,7 @@ function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(
 function sendOrder(){
   const v=id=>document.getElementById(id).value.trim();
   const box=document.getElementById('result');
-  let lines=cart.map((q,i)=>q?`- ${q} x ${products[i].name} (${euro(q*products[i].eggs*0.5)})`:null).filter(Boolean);
+  let lines=cart.map((q,i)=>q?`- ${q} x ${products[i].name} (${euro(q*products[i].price)})`:null).filter(Boolean);
   if(!lines.length){box.innerHTML='<p class="note">Aggiungi almeno una confezione al carrello.</p>';return}
   if(!v('name')||!v('phone')||!v('address')||!v('city')){box.innerHTML='<p class="note">Compila nome, telefono, indirizzo e comune per poter inviare l’ordine.</p>';return}
   const pp=v('payment')==='PayPal';
@@ -60,7 +60,7 @@ function sendOrder(){
 }
 
 function orderLines(){
-  return cart.map((q,i)=>q?`- ${q} x ${products[i].name} (${euro(q*products[i].eggs*0.5)})`:null).filter(Boolean);
+  return cart.map((q,i)=>q?`- ${q} x ${products[i].name} (${euro(q*products[i].price)})`:null).filter(Boolean);
 }
 function validateOrder(lines){
   const v=id=>document.getElementById(id).value.trim();
