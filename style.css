@@ -313,3 +313,9 @@ footer a{color:var(--sky)}
 .sticker-title{font:400 30px/1.15 var(--script)}
 .sticker-play{font:400 15px var(--cond);letter-spacing:.08em;margin-top:4px}
 .mp3list button.feat{color:#8a6d1f;font-weight:700}
+
+.vc-banner{display:flex;flex-direction:column;gap:4px;margin:26px 6% 0;padding:20px 24px;background:linear-gradient(135deg,#16324f,#2c4a6b);color:#eef4ea;border:2px solid var(--butter);border-radius:16px;text-decoration:none;box-shadow:0 10px 24px rgba(0,0,0,.25);transition:transform .2s ease}
+.vc-banner:hover{transform:translateY(-2px)}
+.vc-tag{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--butter)}
+.vc-title{font-family:var(--serif);font-size:clamp(22px,3.4vw,30px);font-weight:700}
+.vc-sub{font-size:16px;color:#dbe7f2}
