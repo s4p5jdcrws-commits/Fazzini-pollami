@@ -22,9 +22,9 @@ function togglePayPalQR(){
 
 const products=[{name:"Confezione da 6 uova",price:3},{name:"Confezione da 10 uova",price:5},{name:"Confezione da 12 uova",price:6},{name:"Trinciapollo Gazzella T01 — TOMACH Premana",price:45}];let cart=[0,0,0,0];
 const euro=n=>n.toFixed(2).replace('.',',')+' €';
-const total=()=>cart.reduce((t,q,i)=>t+q*products[i].price,0);
-function update(){document.getElementById('count').textContent=cart.reduce((a,b)=>a+b,0)}
-function add(i){cart[i]++;update()}
+const total=()=>cart.reduce((t,q,i)=>t+(q||0)*((products[i]||{}).price||0),0);
+function update(){document.getElementById('count').textContent=cart.reduce((a,b)=>a+(b||0),0)}
+function add(i){cart[i]=(cart[i]||0)+1;update()}
 function openCart(){document.getElementById('cartModal').classList.add('open');render();togglePayPalQR()}
 function closeCart(){document.getElementById('cartModal').classList.remove('open');if(!cart.some(q=>q>0)){const res=document.getElementById('result');if(res){res.innerHTML='';res.style.display='none'}}}
 function render(){let rows=cart.map((q,i)=>q?`<div class="line"><span>${products[i].name}</span><span class="qty"><button onclick="change(${i},-1)">−</button> ${q} <button onclick="change(${i},1)">+</button></span></div>`:'').join('');const empty=!cart.some(q=>q>0);document.getElementById('items').innerHTML=rows||'<div class="empty">Il carrello è vuoto. <a href="negozio.html">Vai al negozio</a> e aggiungi una confezione.</div>';document.getElementById('total').innerHTML=total()?`<span>Totale</span><span>${euro(total())}</span>`:'';const show=empty?'none':'';const of=document.getElementById('orderForm');if(of)of.style.display=show;document.querySelectorAll('.checkout').forEach(b=>b.style.display=show);const cn=document.getElementById('checkoutNote');if(cn)cn.style.display=show;if(empty){const pq=document.getElementById('paypal-qr-box');if(pq)pq.style.display='none';const res=document.getElementById('result');if(res){res.innerHTML='';res.style.display='none'}}else{const res=document.getElementById('result');if(res)res.style.display='';togglePayPalQR()}}

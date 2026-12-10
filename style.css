@@ -324,3 +324,5 @@ footer a{color:var(--sky)}
 .vc-cta{flex:none;background:#c9a227;color:#16324f;font-weight:700;font-size:17px;padding:13px 22px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .vc-banner:hover .vc-cta{background:#e8c766}
 @media(max-width:640px){.vc-banner{flex-direction:column;text-align:center}.vc-cta{width:100%;text-align:center}}
+
+.prod-photo{display:block;width:100%;max-width:240px;margin:0 auto 10px;border-radius:12px}
